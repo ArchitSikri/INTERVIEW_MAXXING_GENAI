@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const AUTH_API_URL = 'http://localhost:9000/api/auth'
+const AUTH_API_URL = 'https://interview-maxxing.onrender.com/api/auth'
 const requestConfig = { withCredentials: true }
 
 export async function register({ username, email, password }) {
