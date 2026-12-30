@@ -3,6 +3,7 @@ import axios from "axios";
 const api = axios.create({
     baseURL: "http://localhost:9000",
     withCredentials: true,
+    timeout: 30000,
 })
 
 
@@ -21,7 +22,8 @@ export const generateInterviewReport = async ({ jobDescription, selfDescription,
     const response = await api.post("/api/interview/", formData, {
         headers: {
             "Content-Type": "multipart/form-data"
-        }
+        },
+        timeout: 100000
     })
 
     return response.data
@@ -54,7 +56,8 @@ export const getAllInterviewReports = async () => {
  */
 export const generateResumePdf = async ({ interviewReportId }) => {
     const response = await api.post(`/api/interview/resume/pdf/${interviewReportId}`, null, {
-        responseType: "blob"
+        responseType: "blob",
+        timeout: 100000
     })
 
     return response.data

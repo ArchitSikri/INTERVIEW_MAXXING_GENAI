@@ -9,6 +9,7 @@ const Interview = () => {
   const [selfDescription, setSelfDescription] = useState('')
   const [formError, setFormError] = useState('')
   const [resumeFile, setResumeFile] = useState(null)
+  const [isGenerating, setIsGenerating] = useState(false)
   const resumeInputRef = useRef(null)
   const navigate = useNavigate()
   const { interviewId } = useParams()
@@ -34,6 +35,7 @@ const Interview = () => {
     }
 
     try {
+      setIsGenerating(true)
       const generatedReport = await generateReport({
         jobDescription,
         selfDescription,
@@ -41,7 +43,13 @@ const Interview = () => {
       })
       navigate(`/interview/${generatedReport._id}`)
     } catch (generateError) {
-      setFormError(generateError.message || 'Unable to generate your interview plan.')
+      setFormError(
+        generateError.code === 'ECONNABORTED'
+          ? 'This request took too long. Please try again.'
+          : generateError.message || 'Unable to generate your interview plan.'
+      )
+    } finally {
+      setIsGenerating(false)
     }
   }
 
@@ -49,7 +57,7 @@ const Interview = () => {
     return (
       <main className="grid min-h-screen place-items-center px-4 text-white">
         <p role="status" className="text-sm text-white/70">
-          Loading your interview plan...
+          {isGenerating ? 'Generating your interview plan...' : 'Loading your interview plan...'}
         </p>
       </main>
     )
